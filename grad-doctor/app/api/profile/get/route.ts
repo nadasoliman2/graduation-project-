@@ -1,0 +1,23 @@
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { NextResponse } from "next/server";
+
+export async function GET() {
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.accessToken)
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  const res = await fetch(
+    "https://smart-clinic-system-production-a856.up.railway.app/doctor/profile",
+    {
+      headers: { Authorization: `Bearer ${session.user.accessToken}` },
+      cache: "no-store",
+    }
+  );
+
+  const data = await res.json();
+  if (!res.ok)
+    return NextResponse.json({ error: "Failed" }, { status: res.status });
+
+  return NextResponse.json(data);
+}

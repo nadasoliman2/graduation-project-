@@ -1,0 +1,686 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@theme{
+  --color-main:#11A4D4;
+}
+@layer base{
+  h1,h2,h3,h4,h5,h6{font-weight: bold;}
+  h1 {
+    font-size: 2em
+  }
+
+  h2 {
+    font-size: 1.5em
+  }
+
+  h3 {
+    font-size: 1.17em
+  }
+
+  h4 {
+    font-size: 1em;
+  }
+
+  h5 {
+    font-size: 0.83em;
+  }
+
+  h6 {
+    font-size: 0.67em;
+  }
+
+}
+.fc {
+  font-family: "Inter", sans-serif;
+}
+
+/* Today highlight */
+.fc-day-today {
+  background: #e8f0fe !important;
+  border-left: 2px solid #4285F4 !important;
+}
+
+/* Buttons */
+.fc-button {
+  background: white !important;
+  border: 1px solid #d3d3d3 !important;
+  color: #444 !important;
+  border-radius: 6px !important;
+  padding: 6px 12px !important;
+}
+.fc-button:hover {
+  background: #f1f3f4 !important;
+}
+
+/* Titles */
+.fc-toolbar-title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* Events */
+.fc-event {
+  border-radius: 8px !important;
+  padding: 4px 6px !important;
+  font-size: 13px !important;
+  font-weight: 500;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out;
+}
+/* اللون الرئيسي للعنوان */
+.fc .fc-toolbar-title {
+  color: #11A4D4; /* text-main */
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+/* أزرار التحكم (prev/next/today) */
+.fc .fc-toolbar button {
+  background-color: #11A4D4; /* text-main background */
+  color: white;
+  border-radius: 0.5rem;
+  border: none;
+  padding: 0.25rem 0.75rem;
+  font-weight: 500;
+}
+
+.fc .fc-toolbar button:hover {
+  background-color: #11A4D4; /* لون أغمق عند hover */
+}
+
+/* زرار اليوم الحالي */
+.fc .fc-button.fc-button-active {
+  background-color: #11A4D4;
+  color: white;
+}
+
+/* نص الأيام */
+.fc .fc-col-header-cell-cushion {
+  color: #11A4D4; /* text-main */
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* التاريخ أسفل اليوم */
+.fc .fc-col-header-cell .fc-col-header-cell-cushion::after {
+  color: #11A4D4; /* text-main */
+  font-size: 0.85rem;
+}
+
+/* لو عايزة اللون يتغير عند hover على اليوم */
+.fc .fc-col-header-cell:hover .fc-col-header-cell-cushion {
+  color: #11A4D4; /* لون أغمق */
+}
+.fc-timegrid-slot-label-cushion {
+  /*
+  هذا المُحدد يستهدف الـ text (6am, 7am) نفسها.
+  */
+  
+  /* 1. لتغيير اللون: */
+  color: #11A4D4; /* مثال: اللون الأزرق - يمكنك اختيار أي لون آخر */
+  
+  /* 2. لإزالة الميلان (الإمالة - Italic): */
+  font-style: normal;
+  
+  /* 3. لإزالة الظل إذا كان مضافًا عبر CSS: */
+  text-shadow: none; 
+  
+  /* 4. تغيير حجم الخط (اختياري): */
+  font-size: 0.9em; 
+  
+  /* 5. جعل الخط سميكًا (اختياري): */
+  font-weight: bold;
+}
+.fc-col-header-cell-cushion {
+  /* هذا يستهدف نص "all-day" في الزاوية العلوية */
+  color: #11A4D4; /* يمكنك تغيير اللون هنا */
+  font-style: normal; /* لإزالة الميلان */
+} /*
+  الطريقة الأفضل: استهداف الحاوية (fc-toolbar-chunk:last-child)
+  وإضافة مسافة بين الأزرار باستخدام خاصية gap إذا كانت flex container
+  أو إضافة هامش إلى كل زر.
+*/
+
+/* استهداف كل زر على حدة وإضافة هامش يميني */
+.fc-button-group .fc-button {
+  margin-right: 5px; /* يمكنك زيادة القيمة مثل 10px حسب الرغبة */
+  /* لإزالة الهامش من الزر الأخير حتى لا يكون هناك مسافة زائدة */
+}
+
+/* أو استهداف الحاوية الخارجية وإضافة مساحة بادئة */
+.fc-toolbar-chunk:last-child {
+  /*
+  هذا يستهدف حاوية أزرار month/week/day/list.
+  إضافة padding سيجعل هناك مسافة بين الأزرار وبعضها.
+  */
+  padding: 0 5px; 
+} 
+.fc-col-header-cell-cushion {
+  /* تغيير اللون إلى #11A4D4 كما طلبت */
+  color: #11A4D4 !important; 
+  
+  /* لإزالة الميلان (Italic) الذي يظهر في الصورة */
+  font-style: normal; 
+  
+  /* لإزالة الظل إذا كان مضافًا: */
+  text-shadow: none; 
+}
+
+
+/* --- Global CSS (مثلاً globals.css) --- */
+
+/* 1. تحسين الـ DatePicker (تكرار للتأكيد) */
+.react-datepicker {
+  border: none !important; 
+  background: none !important; 
+  width: 100% !important;
+}
+
+.react-datepicker__header {
+    background-color: transparent !important; 
+    border-bottom: none !important;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+    background-color: #11A4D4 !important; 
+    color: white !important;
+    border-radius: 0.5rem; 
+}
+
+
+/* 2. تحسين نصوص FullCalendar (تكرار للتأكيد) */
+/* تلوين نص "all-day" */
+.fc-col-header-cell-cushion {
+  color: #11A4D4 !important; 
+  font-style: normal; 
+}
+
+/* تلوين نصوص الوقت الجانبية وإزالة الظل والإمالة */
+.fc-timegrid-slot-label-cushion {
+    color: #11A4D4; 
+    font-style: normal; 
+    text-shadow: none; 
+    font-weight: 500; 
+}
+
+/* 3. إضافة هامش لأزرار FullCalendar (تكرار للتأكيد) */
+.fc-toolbar-chunk:first-child .fc-button-group {
+    margin-right: 1.5em; 
+}
+
+.fc-toolbar-chunk:last-child .fc-button {
+    margin-left: 0.5em !important; 
+}
+.fc-toolbar-chunk:last-child .fc-button:first-child {
+    margin-left: 0 !important; 
+}
+
+
+/* 4. ✅ التعديل الجديد: تلوين شريط التمرير (Scrollbar) */
+
+/* استهداف شريط التمرير في المتصفحات التي تدعم webkit */
+.fc-scroller::-webkit-scrollbar {
+  width: 8px; /* عرض شريط التمرير */
+}
+
+/* تلوين مسار شريط التمرير (الخلفية) */
+.fc-scroller::-webkit-scrollbar-track {
+  background: #f1f1f1; /* لون فاتح للخلفية */
+  border-radius: 10px;
+}
+
+/* تلوين "مقـبض" شريط التمرير (الجزء الذي يتحرك) */
+.fc-scroller::-webkit-scrollbar-thumb {
+  background: #11A4D4; /* لونك الأساسي المطلوب */
+  border-radius: 10px;
+}
+
+/* تلوين المقبض عند التمرير عليه بالماوس */
+.fc-scroller::-webkit-scrollbar-thumb:hover {
+  background:  #11A4D4; /* لون أغمق قليلاً عند التفاعل */
+}
+@keyframes fadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+ 
+/* Enhanced animations and effects for modern medical design */
+@layer utilities {
+  /* Slow pulse animation for background circles */
+  @keyframes pulse-slow {
+    0%,
+    100% {
+      opacity: 0.4;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes pulse-slower {
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.08);
+    }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 4s ease-in-out infinite;
+  }
+
+  .animate-pulse-slower {
+    animation: pulse-slower 6s ease-in-out infinite;
+  }
+
+  .delay-1000 {
+    animation-delay: 1s;
+  }
+
+  /* Blob morph animation */
+  @keyframes blob {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+      opacity: 0.7;
+    }
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+      opacity: 0.5;
+    }
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+      opacity: 0.6;
+    }
+  }
+
+  .animate-blob {
+    animation: blob 7s ease-in-out infinite;
+  }
+
+  /* Floating particle animation */
+  @keyframes particle {
+    0% {
+      transform: translateY(0) translateX(0) scale(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.8;
+      transform: translateY(-10vh) translateX(5px) scale(1);
+    }
+    90% {
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(20px) scale(0.5);
+      opacity: 0;
+    }
+  }
+
+  .animate-particle {
+    animation: particle 10s linear infinite;
+  }
+
+  /* Wave animation */
+  @keyframes wave {
+    0% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(-25px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  .animate-wave {
+    animation: wave 8s ease-in-out infinite;
+  }
+
+  /* DNA helix animation */
+  @keyframes helix {
+    0%,
+    100% {
+      transform: translateX(0) scale(1);
+      opacity: 0.5;
+    }
+    50% {
+      transform: translateX(48px) scale(1.3);
+      opacity: 1;
+    }
+  }
+
+  @keyframes helix-reverse {
+    0%,
+    100% {
+      transform: translateX(0) scale(1);
+      opacity: 0.5;
+    }
+    50% {
+      transform: translateX(-48px) scale(1.3);
+      opacity: 1;
+    }
+  }
+
+  .animate-helix {
+    animation: helix 4s ease-in-out infinite;
+  }
+
+  .animate-helix-reverse {
+    animation: helix-reverse 4s ease-in-out infinite;
+  }
+
+  /* Glowing pulse for medical icons */
+  @keyframes glow {
+    0%,
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 0.4;
+      filter: drop-shadow(0 0 10px currentColor);
+    }
+    50% {
+      transform: scale(1.2) rotate(5deg);
+      opacity: 0.8;
+      filter: drop-shadow(0 0 20px currentColor);
+    }
+  }
+
+  .animate-glow {
+    animation: glow 5s ease-in-out infinite;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+
+  /* Added splash screen animations */
+  @keyframes splash-cross {
+    0% {
+      transform: translate(-100px, -100px) rotate(-180deg) scale(0);
+      opacity: 0;
+    }
+    50% {
+      opacity: 0.8;
+    }
+    100% {
+      transform: translate(0, 0) rotate(0deg) scale(1);
+      opacity: 0.3;
+    }
+  }
+
+  @keyframes splash-ring {
+    0% {
+      transform: scale(0);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes splash-particle {
+    0% {
+      transform: translate(-50%, -50%) translateX(0) scale(0);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) translateX(200px) scale(0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes splash-logo {
+    0% {
+      transform: scale(0) rotate(-180deg);
+    }
+    60% {
+      transform: scale(1.1) rotate(10deg);
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  @keyframes splash-text {
+    0% {
+      transform: translateY(20px);
+      opacity: 0;
+      letter-spacing: 10px;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+      letter-spacing: normal;
+    }
+  }
+
+  @keyframes splash-dot {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.3;
+    }
+    50% {
+      transform: scale(1.5);
+      opacity: 1;
+    }
+  }
+
+  .animate-splash-cross {
+    animation: splash-cross 1.5s ease-out forwards;
+  }
+
+  .animate-splash-cross-delayed {
+    animation: splash-cross 1.5s ease-out 0.3s forwards;
+  }
+
+  .animate-splash-ring {
+    animation: splash-ring 2s ease-out forwards;
+  }
+
+  .animate-splash-ring-delayed {
+    animation: splash-ring 2s ease-out 0.4s forwards;
+  }
+
+  .animate-splash-particle {
+    animation: splash-particle 1.5s ease-out forwards;
+  }
+
+  .animate-splash-logo {
+    animation: splash-logo 1s ease-out forwards;
+  }
+
+  .animate-splash-text {
+    animation: splash-text 1s ease-out 0.5s forwards;
+  }
+
+  .animate-splash-dot {
+    animation: splash-dot 1.5s ease-in-out infinite;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 0.2s;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 0.4s;
+  }
+
+  /* Updated grid pattern colors for light mode visibility */
+  /* Grid pattern for modern tech aesthetic */
+  .bg-grid-pattern {
+    background-image: linear-gradient(rgba(17, 164, 212, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(17, 164, 212, 0.12) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: grid-flow 30s linear infinite;
+  }
+
+  @keyframes grid-flow {
+    0% {
+      background-position: 0 0;
+    }
+    100% {
+      background-position: 60px 60px;
+    }
+  }
+}
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+  background: #11A4D4 !important;
+  border-color: #11A4D4 !important;
+  color: white !important;
+}
